@@ -31,8 +31,8 @@ def load_css():
 # --- API Configuration ---
 try:
     # Attempting to get key from secrets or a local file
-    #api_key = st.secrets.get("api_key") 
-    api_key="AIzaSyDhE80MbrmXUWxjXMs8VY91AGTNVUWjQQo" # IGNORE --- For local testing, replace with your actual API key or use Streamlit secrets
+    api_key = st.secrets.get("api_key") 
+    #api_key="api_key_here" # IGNORE --- For local testing, replace with your actual API key or use Streamlit secrets
     genai.configure(api_key=api_key)
 except Exception:
     st.error("API Key not found. Please configure it in Streamlit secrets.")
