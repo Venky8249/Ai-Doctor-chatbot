@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedVision | Next-Gen Medical AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #1d4ed8;
+            --accent: #10b981;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* Animated Mesh Background */
+        .mesh-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-color: #0f172a;
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(217,100%,15%,1) 0, transparent 50%), 
+                radial-gradient(at 100% 0%, hsla(210,100%,20%,1) 0, transparent 50%), 
+                radial-gradient(at 100% 100%, hsla(220,100%,15%,1) 0, transparent 50%), 
+                radial-gradient(at 0% 100%, hsla(215,100%,20%,1) 0, transparent 50%),
+                radial-gradient(at 50% 50%, hsla(215,100%,10%,1) 0, transparent 50%);
+        }
+
+        .blob {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(180deg, rgba(59, 130, 246, 0.2) 0%, rgba(37, 99, 235, 0.1) 100%);
+            filter: blur(80px);
+            border-radius: 50%;
+            z-index: -1;
+            animation: move 25s infinite alternate;
+        }
+
+        @keyframes move {
+            from { transform: translate(-10%, -10%) rotate(0deg); }
+            to { transform: translate(20%, 20%) rotate(360deg); }
+        }
+
+        .glass-card {
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .glass-card:hover {
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(59, 130, 246, 0.5);
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .btn-glow {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .btn-glow::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+            transform: scale(0);
+            transition: transform 0.5s ease;
+        }
+
+        .btn-glow:hover::after {
+            transform: scale(1);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: reveal 0.8s forwards;
+        }
+
+        @keyframes reveal {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+
+        .text-gradient {
+            background: linear-gradient(to right, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mesh-gradient"></div>
+    <div class="blob"></div>
+
+    <!-- Navigation -->
+    <nav class="flex justify-between items-center px-8 py-6 max-w-7xl mx-auto">
+        <div class="flex items-center gap-2">
+            <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+                <i class="fas fa-microchip text-white"></i>
+            </div>
+            <span class="text-xl font-bold tracking-tight">Med<span class="text-blue-500">Vision</span></span>
+        </div>
+        <div class="hidden md:flex gap-8 text-sm font-medium text-slate-400">
+            <a href="#" class="hover:text-white transition-colors">Documentation</a>
+            <a href="#" class="hover:text-white transition-colors">API Reference</a>
+            <a href="#" class="hover:text-white transition-colors">About</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="pt-16 pb-24 px-6 text-center reveal">
+        <div class="max-w-4xl mx-auto">
+            <span class="bg-blue-500/10 text-blue-400 px-4 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase mb-6 inline-block border border-blue-500/20">
+                The Future of Diagnostics
+            </span>
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-6 tracking-tight">
+                Precision <span class="text-gradient">Medical Intelligence</span>
+            </h1>
+            <p class="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto font-light leading-relaxed">
+                A multimodal framework leveraging Gemini vision models and custom neural networks to provide instant medical analysis and clinical precautions.
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Dashboard -->
+    <main class="max-w-7xl mx-auto px-6 pb-32">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            
+            <!-- Module 1: Eye Diseases -->
+            <div class="glass-card rounded-3xl p-8 flex flex-col h-full reveal delay-1">
+                <div class="w-14 h-14 bg-blue-500/20 text-blue-400 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fas fa-eye text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Ocular Health</h3>
+                <p class="text-slate-400 text-sm mb-8 flex-grow leading-relaxed">
+                    Binary verification via Gemini to ensure valid eye imagery, followed by deep-learning prediction and precision precautions.
+                </p>
+                <a href="https://eyediseases.streamlit.app/" class="btn-glow w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 rounded-2xl text-center shadow-lg shadow-blue-900/20">
+                    Launch Module
+                </a>
+            </div>
+
+            <!-- Module 2: Skin Detection -->
+            <div class="glass-card rounded-3xl p-8 flex flex-col h-full reveal delay-2">
+                <div class="w-14 h-14 bg-emerald-500/20 text-emerald-400 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fas fa-allergies text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Dermatology AI</h3>
+                <p class="text-slate-400 text-sm mb-8 flex-grow leading-relaxed">
+                    High-fidelity detection of dermatological conditions. Upload imagery for automated analysis of skin pathologies.
+                </p>
+                <a href="https://aidoctor-v.streamlit.app/" class="btn-glow w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 rounded-2xl text-center shadow-lg shadow-blue-900/20">
+                    Launch Module
+                </a>
+            </div>
+
+            <!-- Module 3: AI Doctor (Virtual Clinician) -->
+            <!-- FIXED: Removed default border-t-2 highlight to prevent "glowing" without hover -->
+            <div class="glass-card rounded-3xl p-8 flex flex-col h-full reveal delay-3">
+                <div class="w-14 h-14 bg-rose-500/20 text-rose-400 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fas fa-stethoscope text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Virtual Clinician</h3>
+                <p class="text-slate-400 text-sm mb-8 flex-grow leading-relaxed">
+                    Multimodal analysis of clinical data and medical imagery. Receive structured insights into conditions and preventative care.
+                </p>
+                <a href="http://localhost:8501/" class="btn-glow w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 rounded-2xl text-center shadow-lg shadow-blue-900/20">
+                    Consult AI
+                </a>
+            </div>
+
+            <!-- Module 4: Medical Chatbot -->
+            <div class="glass-card rounded-3xl p-8 flex flex-col h-full reveal delay-4">
+                <div class="w-14 h-14 bg-indigo-500/20 text-indigo-400 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fas fa-brain text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Clinical Assistant</h3>
+                <p class="text-slate-400 text-sm mb-8 flex-grow leading-relaxed">
+                    General-purpose LLM optimized for medical queries, pharmacological info, and symptom triage via natural language.
+                </p>
+                <a href="https://ai-doctor-chatbot.streamlit.app/" class="btn-glow w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 rounded-2xl text-center shadow-lg shadow-blue-900/20">
+                    Open Chat
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="py-12 text-center text-slate-600 border-t border-slate-900">
+        <p class="text-sm">Developed as an educational prototype to demonstrate the integration of AI and multimodal data in medical science and clinical innovation.</p>
+    </footer>
+
+    <script>
+        document.querySelectorAll('a').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const card = e.target.closest('.glass-card');
+                if(!card) return;
+                const title = card.querySelector('h3')?.innerText || 'Unknown';
+                if(e.target.innerText.includes('Launch') || e.target.innerText.includes('Open') || e.target.innerText.includes('Consult')) {
+                    console.log(`[MedVision] Redirecting to ${title} specialized endpoint...`);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
